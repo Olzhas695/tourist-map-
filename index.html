@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prakriti — Студия йоги и пилатеса</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--beige:#F5F0E8;--beige-dark:#EDE5D4;--olive:#6B7A3F;--olive-light:#8A9A55;--olive-dark:#4A5528;--charcoal:#2C2C2A;--char-light:#5A5A56;--warm:#FDFAF4;--r:24px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--beige);color:var(--charcoal);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,240,232,.93);backdrop-filter:blur(12px);border-bottom:1px solid rgba(107,122,63,.15);transition:box-shadow .3s}
+nav.sc{box-shadow:0 2px 24px rgba(44,44,42,.08)}
+.nav-i{max-width:1200px;margin:0 auto;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;color:var(--olive-dark);text-decoration:none;letter-spacing:.02em}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.875rem;color:var(--char-light);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--olive)}
+.nav-cta{background:var(--olive)!important;color:#fff!important;padding:.45rem 1.2rem;border-radius:100px;font-size:.8rem!important;cursor:pointer;border:none;font-family:'Inter',sans-serif;font-weight:500;letter-spacing:.06em}
+.nav-cta:hover{background:var(--olive-dark)!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.burger span{display:block;width:24px;height:2px;background:var(--charcoal);transition:all .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(245,240,232,.98);backdrop-filter:blur(12px);border-bottom:1px solid rgba(107,122,63,.15);padding:1.5rem 2rem;z-index:99;flex-direction:column;gap:1rem}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1rem;color:var(--charcoal);text-decoration:none;padding:.5rem 0;border-bottom:1px solid rgba(107,122,63,.1)}
+section{padding:100px 2rem;scroll-margin-top:64px}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-block;padding:.9rem 2.2rem;border-radius:100px;font-size:.875rem;font-weight:500;letter-spacing:.06em;text-decoration:none;cursor:pointer;border:none;transition:background .25s,transform .2s;font-family:'Inter',sans-serif}
+.btn-p{background:var(--olive);color:#fff}
+.btn-p:hover{background:var(--olive-dark);transform:translateY(-2px)}
+.btn-o{background:none;border:1.5px solid var(--olive);color:var(--olive)}
+.btn-o:hover{background:var(--olive);color:#fff}
+#hero{min-height:100vh;padding-top:64px;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--warm)}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%,rgba(107,122,63,.07) 0%,transparent 70%)}
+.hero-leaf{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:480px;height:480px;opacity:.06}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.eyebrow{display:inline-block;font-size:.72rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--olive);padding:.35rem 1rem;border:1px solid rgba(107,122,63,.3);border-radius:100px;margin-bottom:1.5rem}
+.h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:300;line-height:1.08;color:var(--charcoal);margin-bottom:1.5rem}
+.h1 em{font-style:italic;color:var(--olive)}
+.hero-sub{font-size:1rem;color:var(--char-light);line-height:1.75;max-width:500px;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(107,122,63,.15);flex-wrap:wrap}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;line-height:1}
+.stat-l{font-size:.75rem;color:var(--char-light);letter-spacing:.06em;margin-top:4px}
+#about{background:var(--beige-dark)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-vis{border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;position:relative;background:var(--beige)}
+.about-vis-inner{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:2.5rem;position:relative;background:linear-gradient(160deg,rgba(139,154,85,.12) 0%,rgba(74,85,40,.18) 100%)}
+.about-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--olive) 0px,var(--olive) 1px,transparent 1px,transparent 20px)}
+.quote{position:relative;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--olive-dark);line-height:1.5;padding:1.5rem;background:rgba(253,250,244,.85);border-radius:16px;border-left:3px solid var(--olive)}
+.about-text{display:flex;flex-direction:column;gap:1.5rem}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:300;line-height:1.15;color:var(--charcoal)}
+.body-text{font-size:.95rem;line-height:1.85;color:var(--char-light);font-weight:300}
+.pillars{display:flex;flex-direction:column;gap:.875rem}
+.pillar{display:flex;align-items:flex-start;gap:1rem;padding:1rem 1.25rem;background:var(--warm);border-radius:16px;border:1px solid rgba(107,122,63,.12)}
+.pillar-ico{width:36px;height:36px;min-width:36px;background:rgba(107,122,63,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.pillar-t{font-size:.875rem;font-weight:500;color:var(--charcoal);margin-bottom:2px}
+.pillar-d{font-size:.78rem;color:var(--char-light);line-height:1.5}
+#directions{background:var(--warm)}
+.dir-header{text-align:center;margin-bottom:4rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+.card{background:var(--beige);border-radius:var(--r);overflow:hidden;border:1px solid rgba(107,122,63,.12);transition:transform .35s cubic-bezier(.25,.46,.45,.94),box-shadow .35s cubic-bezier(.25,.46,.45,.94)}
+.card:hover{transform:translateY(-10px);box-shadow:0 24px 48px rgba(44,44,42,.12)}
+.card-vis{height:200px;display:flex;align-items:center;justify-content:center}
+.cv-yoga{background:linear-gradient(135deg,#c8d4a0,#8a9a55)}
+.cv-pilates{background:linear-gradient(135deg,#d4c8a0,#a08a55)}
+.cv-meditation{background:linear-gradient(135deg,#a0b4c8,#557a9a)}
+.card-ico{width:76px;height:76px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.card-body{padding:1.75rem 2rem 2rem}
+.card-t{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--charcoal);margin-bottom:.4rem}
+.card-d{font-size:.845rem;line-height:1.7;color:var(--char-light);font-weight:300;margin-bottom:1rem}
+.tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.tag{font-size:.7rem;font-weight:500;letter-spacing:.08em;padding:.28rem .7rem;background:rgba(107,122,63,.1);color:var(--olive-dark);border-radius:100px}
+.card-btn{font-size:.78rem;font-weight:500;letter-spacing:.08em;color:var(--olive);border:1px solid rgba(107,122,63,.35);border-radius:100px;padding:.38rem .95rem;cursor:pointer;background:none;font-family:'Inter',sans-serif;transition:all .2s}
+.card-btn:hover{background:var(--olive);color:#fff;border-color:var(--olive)}
+#schedule{background:var(--beige-dark)}
+.sched-header{text-align:center;margin-bottom:3.5rem}
+.sched-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid rgba(107,122,63,.15)}
+table.sched{width:100%;border-collapse:collapse;background:var(--warm);min-width:680px}
+.sched th{padding:1rem 1.25rem;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--olive-dark);background:rgba(107,122,63,.08);border-bottom:1px solid rgba(107,122,63,.15);text-align:left}
+.sched td{padding:.9rem 1.25rem;border-bottom:1px solid rgba(107,122,63,.08);vertical-align:middle}
+.sched tr:last-child td{border-bottom:none}
+.sched tbody tr{cursor:pointer;transition:background .15s}
+.sched tbody tr:hover{background:rgba(107,122,63,.07)!important}
+.time-c{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--charcoal);white-space:nowrap}
+.cls-n{font-size:.875rem;font-weight:500;color:var(--charcoal);margin-bottom:2px}
+.trainer{font-size:.75rem;color:var(--char-light)}
+.lv{display:inline-block;font-size:.67rem;font-weight:500;letter-spacing:.06em;padding:.18rem .55rem;border-radius:100px}
+.lv-all{background:rgba(107,122,63,.1);color:var(--olive-dark)}
+.lv-mid{background:rgba(186,117,23,.1);color:#7a4d0a}
+.lv-adv{background:rgba(163,45,45,.08);color:#7a1f1f}
+.day-c{font-size:.78rem;font-weight:500;color:var(--char-light)}
+#contact{background:var(--charcoal);padding:100px 2rem 60px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.ct-eyebrow{font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(138,154,85,.9)}
+.ct-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3rem);font-weight:300;line-height:1.15;color:var(--warm);margin-top:.5rem}
+.ct-sub{font-size:.875rem;color:rgba(253,250,244,.45);line-height:1.75;font-weight:300;margin-top:1.25rem}
+.ct-info{display:flex;flex-direction:column;gap:.875rem;margin-top:2rem}
+.ct-item{display:flex;align-items:center;gap:.875rem;font-size:.875rem;color:rgba(253,250,244,.6)}
+.ct-ico{width:32px;height:32px;background:rgba(138,154,85,.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.875rem;flex-shrink:0}
+.ct-item a{color:inherit;text-decoration:none}.ct-item a:hover{color:rgba(253,250,244,.9)}
+.map-block{margin-top:2rem;border-radius:16px;height:150px;border:1px solid rgba(255,255,255,.08);background:rgba(107,122,63,.12);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.75rem}
+.map-lbl{font-size:.72rem;color:rgba(253,250,244,.4);letter-spacing:.08em;text-transform:uppercase}
+.form-block{display:flex;flex-direction:column;gap:1rem}
+.flabel{display:block;font-size:.7rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(253,250,244,.45);margin-bottom:.35rem}
+.finput{width:100%;background:rgba(253,250,244,.07);border:1px solid rgba(253,250,244,.12);border-radius:12px;padding:.85rem 1.1rem;font-size:.875rem;font-weight:300;color:var(--warm);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,background .2s}
+.finput::placeholder{color:rgba(253,250,244,.28)}
+.finput:focus{border-color:rgba(138,154,85,.5);background:rgba(253,250,244,.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fsubmit{width:100%;background:var(--olive);color:#fff;border:none;border-radius:100px;padding:1rem;font-size:.875rem;font-weight:500;letter-spacing:.06em;cursor:pointer;font-family:'Inter',sans-serif;transition:background .25s,transform .2s;margin-top:.25rem}
+.fsubmit:hover{background:var(--olive-light);transform:translateY(-2px)}
+.fnote{font-size:.7rem;color:rgba(253,250,244,.28);text-align:center;line-height:1.5}
+.fsuccess{display:none;padding:1.5rem;background:rgba(107,122,63,.15);border:1px solid rgba(107,122,63,.3);border-radius:16px;text-align:center;color:rgba(253,250,244,.8);font-size:.875rem;line-height:1.7}
+.footer-btm{max-width:1200px;margin:4rem auto 0;padding:2rem 2rem 0;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:.75rem;color:rgba(253,250,244,.25)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:rgba(253,250,244,.4)}
+.priv-btn{background:none;border:none;cursor:pointer;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.fi{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.25,.46,.45,.94),transform .75s cubic-bezier(.25,.46,.45,.94)}
+.fi.v{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.35s}.d4{transition-delay:.5s}
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(44,44,42,.55);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.25rem}
+.overlay.open{display:flex}
+.mbox{background:var(--warm);border-radius:var(--r);width:100%;max-width:510px;max-height:90vh;overflow-y:auto;padding:2.5rem;position:relative;animation:mIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mclose{position:absolute;top:1.2rem;right:1.2rem;width:30px;height:30px;background:rgba(107,122,63,.1);border:none;border-radius:50%;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--char-light);transition:background .2s}
+.mclose:hover{background:rgba(107,122,63,.2)}
+.m-eyebrow{font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin-bottom:.35rem}
+.m-title{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:var(--charcoal);margin-bottom:1.5rem;line-height:1.2}
+.mform{display:flex;flex-direction:column;gap:.9rem}
+.mlabel{display:block;font-size:.7rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--char-light);margin-bottom:.3rem}
+.minput{width:100%;background:var(--beige);border:1px solid rgba(107,122,63,.2);border-radius:12px;padding:.8rem 1rem;font-size:.875rem;font-weight:300;color:var(--charcoal);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s,background .2s}
+.minput::placeholder{color:var(--char-light);opacity:.55}
+.minput:focus{border-color:rgba(107,122,63,.5);background:#fff}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.msubmit{width:100%;background:var(--olive);color:#fff;border:none;border-radius:100px;padding:.9rem;font-size:.875rem;font-weight:500;letter-spacing:.06em;cursor:pointer;font-family:'Inter',sans-serif;transition:background .25s,transform .2s;margin-top:.25rem}
+.msubmit:hover{background:var(--olive-dark);transform:translateY(-2px)}
+.mnote{font-size:.7rem;color:var(--char-light);opacity:.6;text-align:center;line-height:1.5}
+.msuccess{display:none;text-align:center;padding:.5rem 0}
+.msuccess-ico{font-size:2.5rem;margin-bottom:1rem}
+.msuccess-t{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--charcoal);margin-bottom:.75rem}
+.msuccess-d{font-size:.875rem;color:var(--char-light);line-height:1.7;font-weight:300}
+.ibox{background:var(--warm);border-radius:var(--r);width:100%;max-width:580px;max-height:88vh;overflow-y:auto;position:relative;animation:mIn .3s cubic-bezier(.34,1.56,.64,1)}
+.ivis{height:190px;display:flex;align-items:center;justify-content:center;border-radius:var(--r) var(--r) 0 0;position:relative}
+.ibody{padding:2rem 2.5rem 2.5rem}
+.i-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--charcoal);margin-bottom:.75rem}
+.i-desc{font-size:.875rem;line-height:1.8;color:var(--char-light);font-weight:300;margin-bottom:1.5rem}
+.i-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:2rem}
+.i-list li{display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--charcoal)}
+.i-list li::before{content:'';width:6px;height:6px;background:var(--olive);border-radius:50%;flex-shrink:0}
+.pbox{background:var(--warm);border-radius:var(--r);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;position:relative;animation:mIn .3s cubic-bezier(.34,1.56,.64,1)}
+.pbody{padding:2.5rem;font-size:.875rem;line-height:1.8;color:var(--char-light);font-weight:300}
+.pbody h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:400;color:var(--charcoal);margin:1.5rem 0 .4rem}
+.pbody h3:first-child{margin-top:0}
+@media(max-width:1024px){.about-grid{grid-template-columns:1fr;gap:3rem}.about-vis{max-width:480px;aspect-ratio:16/9}.contact-grid{grid-template-columns:1fr;gap:3rem}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){section{padding:72px 1.25rem}.nav-links{display:none}.burger{display:flex}.cards{grid-template-columns:1fr}.stats{gap:2rem}.form-row{grid-template-columns:1fr}.about-vis{max-width:100%}.mrow{grid-template-columns:1fr}.footer-btm{flex-direction:column;text-align:center}}
+@media(max-width:480px){.h1{font-size:2.6rem}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-i">
+    <a href="#" class="logo">✦ Prakriti</a>
+    <ul class="nav-links">
+      <li><a href="#about" onclick="scrollTo('about');return false">О нас</a></li>
+      <li><a href="#directions" onclick="scrollTo('directions');return false">Направления</a></li>
+      <li><a href="#schedule" onclick="scrollTo('schedule');return false">Расписание</a></li>
+      <li><button class="nav-cta" onclick="openBooking('Пробное занятие')">Записаться</button></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob();scrollTo('about');return false">О нас</a>
+  <a href="#directions" onclick="closeMob();scrollTo('directions');return false">Направления</a>
+  <a href="#schedule" onclick="closeMob();scrollTo('schedule');return false">Расписание</a>
+  <a href="#" style="color:var(--olive);font-weight:500" onclick="closeMob();openBooking('Пробное занятие');return false">Записаться на пробное</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <svg class="hero-leaf" viewBox="0 0 400 400" fill="none"><path d="M200 380 C80 300 20 200 60 80 C100 -40 300 -20 360 100 C420 220 340 360 200 380Z" fill="#6B7A3F"/><path d="M200 380 L200 60" stroke="#4A5528" stroke-width="3" opacity=".5"/><path d="M200 180 C160 140 100 120 80 90" stroke="#4A5528" stroke-width="2" opacity=".4"/><path d="M200 240 C240 200 300 180 320 150" stroke="#4A5528" stroke-width="2" opacity=".4"/></svg>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow fi">Студия йоги и пилатеса</div>
+      <h1 class="h1 fi d1">Гармония<br><em>твоего тела</em></h1>
+      <p class="hero-sub fi d2">Соединяем древние практики йоги с современными методами пилатеса. Каждое занятие — путешествие к себе в атмосфере тепла и принятия.</p>
+      <div class="hero-btns fi d3">
+        <button class="btn btn-p" onclick="openBooking('Пробное занятие')">Записаться на пробное</button>
+        <button class="btn btn-o" onclick="scrollTo('directions')">Наши направления</button>
+      </div>
+      <div class="stats fi d4">
+        <div><div class="stat-n">6+</div><div class="stat-l">Лет в практике</div></div>
+        <div><div class="stat-n">12</div><div class="stat-l">Инструкторов</div></div>
+        <div><div class="stat-n">500+</div><div class="stat-l">Учеников</div></div>
+        <div><div class="stat-n">30</div><div class="stat-l">Занятий в неделю</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-vis fi">
+        <div class="about-vis-inner">
+          <div class="about-pattern"></div>
+          <svg viewBox="0 0 300 380" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-58%);width:220px;opacity:.15" fill="none"><circle cx="150" cy="48" r="32" fill="#4A5528"/><path d="M150 80 L150 200" stroke="#4A5528" stroke-width="10" stroke-linecap="round"/><path d="M150 120 C110 100 70 110 50 140" stroke="#4A5528" stroke-width="8" stroke-linecap="round"/><path d="M150 120 C190 100 230 110 250 140" stroke="#4A5528" stroke-width="8" stroke-linecap="round"/><path d="M150 200 C130 240 120 280 110 320" stroke="#4A5528" stroke-width="8" stroke-linecap="round"/><path d="M150 200 C170 240 180 280 190 320" stroke="#4A5528" stroke-width="8" stroke-linecap="round"/></svg>
+          <div class="quote">«Йога — это не то, что ты делаешь, это то, как ты живёшь»</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="fi"><div class="eyebrow" style="display:inline-block">О студии</div><h2 class="h2" style="margin-top:.5rem">Философия<br>осознанного движения</h2></div>
+        <p class="body-text fi d1">Prakriti — пространство, где каждый находит свой ритм. Мы верим, что тело и ум неразделимы. Наши программы созданы так, чтобы глубокая работа с телом становилась источником внутреннего покоя.</p>
+        <p class="body-text fi d2">Студия основана в 2019 году практикующими тренерами с сертификацией RYT-500. Место, где новички чувствуют себя в безопасности, а опытные практики находят глубину и вызов.</p>
+        <div class="pillars fi d3">
+          <div class="pillar"><div class="pillar-ico">🌿</div><div><div class="pillar-t">Осознанность</div><div class="pillar-d">Каждое движение — с намерением и вниманием к телу</div></div></div>
+          <div class="pillar"><div class="pillar-ico">🤍</div><div><div class="pillar-t">Принятие</div><div class="pillar-d">Никакого давления — только мягкое развитие в своём темпе</div></div></div>
+          <div class="pillar"><div class="pillar-ico">⚡</div><div><div class="pillar-t">Трансформация</div><div class="pillar-d">Постепенные изменения, которые остаются навсегда</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="directions">
+  <div class="wrap">
+    <div class="dir-header fi"><div class="eyebrow" style="display:inline-block">Практики</div><h2 class="h2" style="margin-top:.5rem">Выбери своё направление</h2></div>
+    <div class="cards">
+      <div class="card fi d1">
+        <div class="card-vis cv-yoga"><div class="card-ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="10" r="5" fill="white" opacity=".9"/><path d="M22 15 L22 28" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".9"/><path d="M22 20 C14 17 10 20 8 26" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".9"/><path d="M22 20 C30 17 34 20 36 26" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".9"/><path d="M22 28 C18 32 16 36 15 40" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".9"/><path d="M22 28 C26 32 28 36 29 40" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".9"/></svg></div></div>
+        <div class="card-body"><h3 class="card-t">Хатха-йога</h3><p class="card-d">Классическая практика асан и пранаямы. Укрепляет тело, успокаивает ум. Идеально для начинающих и тех, кто ищет баланс.</p><div class="tags"><span class="tag">Все уровни</span><span class="tag">60 / 90 мин</span><span class="tag">Мат в аренду</span></div><button class="card-btn" onclick="openInfo('yoga')">Подробнее →</button></div>
+      </div>
+      <div class="card fi d2">
+        <div class="card-vis cv-pilates"><div class="card-ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><rect x="6" y="26" width="32" height="5" rx="2.5" fill="white" opacity=".8"/><rect x="10" y="20" width="24" height="6" rx="2" fill="white" opacity=".6"/><circle cx="22" cy="14" r="5" fill="white" opacity=".9"/><line x1="6" y1="31" x2="6" y2="38" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><line x1="38" y1="31" x2="38" y2="38" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></svg></div></div>
+        <div class="card-body"><h3 class="card-t">Пилатес Reformer</h3><p class="card-d">Занятия на профессиональном реформере. Тонкая работа с глубокими мышцами, осанкой и стабилизацией позвоночника.</p><div class="tags"><span class="tag">Средний+</span><span class="tag">55 мин</span><span class="tag">Малые группы</span></div><button class="card-btn" onclick="openInfo('pilates')">Подробнее →</button></div>
+      </div>
+      <div class="card fi d3">
+        <div class="card-vis cv-meditation"><div class="card-ico"><svg width="44" height="44" viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="10" stroke="white" stroke-width="2" opacity=".6"/><circle cx="22" cy="22" r="5" fill="white" opacity=".8"/><path d="M22 6 L22 10" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M22 34 L22 38" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M6 22 L10 22" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M34 22 L38 22" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg></div></div>
+        <div class="card-body"><h3 class="card-t">Медитация</h3><p class="card-d">Практики випасаны, нидры и дыхательные техники. Снижение стресса, улучшение концентрации и качества сна.</p><div class="tags"><span class="tag">Все уровни</span><span class="tag">45 мин</span><span class="tag">Онлайн / офлайн</span></div><button class="card-btn" onclick="openInfo('meditation')">Подробнее →</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="wrap">
+    <div class="sched-header fi"><div class="eyebrow" style="display:inline-block">Расписание</div><h2 class="h2" style="margin-top:.5rem">Занятия на неделю</h2></div>
+    <div class="sched-wrap fi d1">
+      <table class="sched">
+        <thead><tr><th>День</th><th>Время</th><th>Занятие</th><th>Инструктор</th><th>Уровень</th><th>Зал</th></tr></thead>
+        <tbody>
+          <tr onclick="bookClass(this)"><td class="day-c">Пн</td><td class="time-c">07:30</td><td><div class="cls-n">Хатха-йога</div><div class="trainer">Утренняя практика</div></td><td style="font-size:.875rem">Анна Соколова</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №1</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Пн</td><td class="time-c">19:00</td><td><div class="cls-n">Пилатес Reformer</div><div class="trainer">Коррекция осанки</div></td><td style="font-size:.875rem">Мария Белова</td><td><span class="lv lv-mid">Средний</span></td><td style="font-size:.78rem;color:var(--char-light)">Студия</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Вт</td><td class="time-c">10:00</td><td><div class="cls-n">Медитация</div><div class="trainer">Йога-нидра</div></td><td style="font-size:.875rem">Дмитрий Орлов</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №2</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Ср</td><td class="time-c">07:30</td><td><div class="cls-n">Хатха-йога</div><div class="trainer">Сила и гибкость</div></td><td style="font-size:.875rem">Анна Соколова</td><td><span class="lv lv-mid">Средний</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №1</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Ср</td><td class="time-c">18:30</td><td><div class="cls-n">Пилатес Reformer</div><div class="trainer">Deep Core</div></td><td style="font-size:.875rem">Мария Белова</td><td><span class="lv lv-adv">Продвинутый</span></td><td style="font-size:.78rem;color:var(--char-light)">Студия</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Чт</td><td class="time-c">20:00</td><td><div class="cls-n">Медитация</div><div class="trainer">Випасана + дыхание</div></td><td style="font-size:.875rem">Дмитрий Орлов</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Онлайн</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Пт</td><td class="time-c">07:00</td><td><div class="cls-n">Хатха-йога</div><div class="trainer">Поток движений</div></td><td style="font-size:.875rem">Елена Карпова</td><td><span class="lv lv-mid">Средний</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №1</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Пт</td><td class="time-c">19:30</td><td><div class="cls-n">Пилатес Reformer</div><div class="trainer">Восстановление</div></td><td style="font-size:.875rem">Мария Белова</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Студия</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Сб</td><td class="time-c">10:00</td><td><div class="cls-n">Хатха-йога</div><div class="trainer">Долгая практика 90 мин</div></td><td style="font-size:.875rem">Анна Соколова</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №1</td></tr>
+          <tr onclick="bookClass(this)"><td class="day-c">Вс</td><td class="time-c">09:30</td><td><div class="cls-n">Медитация</div><div class="trainer">Воскресная нидра</div></td><td style="font-size:.875rem">Дмитрий Орлов</td><td><span class="lv lv-all">Все</span></td><td style="font-size:.78rem;color:var(--char-light)">Зал №2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="fi">
+        <div class="ct-eyebrow">Записаться</div>
+        <h2 class="ct-h2">Начни свою<br>практику сегодня</h2>
+        <p class="ct-sub">Первое пробное занятие — бесплатно. Оставь заявку, и мы свяжемся в течение часа, чтобы подобрать удобное время.</p>
+        <div class="ct-info">
+          <div class="ct-item"><div class="ct-ico">📍</div><span>ул. Садовая, 14, офис 201</span></div>
+          <div class="ct-item"><div class="ct-ico">📞</div><a href="tel:+79991234567">+7 (999) 123-45-67</a></div>
+          <div class="ct-item"><div class="ct-ico">✉️</div><a href="mailto:hello@prakriti-yoga.ru">hello@prakriti-yoga.ru</a></div>
+          <div class="ct-item"><div class="ct-ico">🕐</div><span>Пн–Вс: 7:00 — 22:00</span></div>
+        </div>
+        <div class="map-block">
+          <svg width="28" height="36" viewBox="0 0 32 40" fill="none"><path d="M16 0C7.163 0 0 7.163 0 16c0 10 16 24 16 24s16-14 16-24C32 7.163 24.837 0 16 0z" fill="#8A9A55" opacity=".8"/><circle cx="16" cy="16" r="6" fill="white" opacity=".9"/></svg>
+          <div class="map-lbl">ул. Садовая, 14</div>
+        </div>
+      </div>
+      <div class="fi d2">
+        <div id="fFormWrap">
+          <div class="form-block">
+            <div class="form-row">
+              <div><label class="flabel">Имя</label><input class="finput" type="text" id="ffname" placeholder="Ваше имя" autocomplete="given-name"></div>
+              <div><label class="flabel">Фамилия</label><input class="finput" type="text" placeholder="Фамилия" autocomplete="family-name"></div>
+            </div>
+            <div><label class="flabel">Телефон</label><input class="finput" type="tel" id="ffphone" placeholder="+7 (___) ___-__-__" autocomplete="tel"></div>
+            <div><label class="flabel">Направление</label><select class="finput" style="cursor:pointer"><option value="" disabled selected>Выберите практику</option><option>Хатха-йога</option><option>Пилатес Reformer</option><option>Медитация</option><option>Помогите выбрать</option></select></div>
+            <div><label class="flabel">Комментарий</label><textarea class="finput" rows="3" placeholder="Травмы, пожелания, удобное время..." style="resize:vertical"></textarea></div>
+            <button class="fsubmit" onclick="handleFooterSubmit()">Отправить заявку →</button>
+            <p class="fnote">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+          </div>
+        </div>
+        <div class="fsuccess" id="fSuccess">
+          <div style="font-size:2rem;margin-bottom:.75rem">🌿</div>
+          <strong style="display:block;margin-bottom:.5rem;font-weight:500">Заявка принята!</strong>
+          Свяжемся в течение часа. Добро пожаловать в Prakriti ✦
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <div class="footer-logo">✦ Prakriti</div>
+    <div>© 2025 Студия йоги и пилатеса Prakriti</div>
+    <div><button class="priv-btn" onclick="openPrivacy()">Политика конфиденциальности</button></div>
+  </div>
+</section>
+
+<!-- BOOKING MODAL -->
+<div class="overlay" id="bookingOv">
+  <div class="mbox">
+    <button class="mclose" onclick="closeOverlay('bookingOv')">✕</button>
+    <div id="bFormWrap">
+      <div class="m-eyebrow">Запись на занятие</div>
+      <div class="m-title" id="bTitle">Пробное занятие</div>
+      <div class="mform">
+        <div class="mrow">
+          <div><label class="mlabel">Имя</label><input class="minput" type="text" id="mfname" placeholder="Ваше имя"></div>
+          <div><label class="mlabel">Фамилия</label><input class="minput" type="text" id="mlname" placeholder="Фамилия"></div>
+        </div>
+        <div><label class="mlabel">Телефон</label><input class="minput" type="tel" id="mphone" placeholder="+7 (___) ___-__-__"></div>
+        <div><label class="mlabel">Направление</label><select class="minput" id="mdir" style="cursor:pointer"><option value="" disabled selected>Выберите практику</option><option>Хатха-йога</option><option>Пилатес Reformer</option><option>Медитация</option><option>Помогите выбрать</option></select></div>
+        <div><label class="mlabel">Комментарий (необязательно)</label><textarea class="minput" id="mcomment" rows="3" placeholder="Травмы, пожелания, удобное время..." style="resize:vertical"></textarea></div>
+        <button class="msubmit" onclick="handleModalSubmit()">Отправить заявку →</button>
+        <p class="mnote">Первое занятие бесплатно. Свяжемся в течение часа.</p>
+      </div>
+    </div>
+    <div class="msuccess" id="bSuccess">
+      <div class="msuccess-ico">🌿</div>
+      <div class="msuccess-t">Заявка принята!</div>
+      <p class="msuccess-d">Мы свяжемся с вами в течение часа и подберём удобное время. Добро пожаловать в Prakriti ✦</p>
+    </div>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="overlay" id="infoOv">
+  <div class="ibox">
+    <button class="mclose" onclick="closeOverlay('infoOv')" style="position:absolute;top:1.2rem;right:1.2rem;z-index:2">✕</button>
+    <input type="hidden" id="iDir">
+    <div class="ivis cv-yoga" id="iVis"></div>
+    <div class="ibody">
+      <div class="m-eyebrow" id="iEyebrow"></div>
+      <div class="i-title" id="iTitle"></div>
+      <p class="i-desc" id="iDesc"></p>
+      <ul class="i-list" id="iList"></ul>
+      <button class="btn btn-p" style="width:100%" onclick="bookFromInfo()">Записаться на пробное →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY MODAL -->
+<div class="overlay" id="privacyOv">
+  <div class="pbox">
+    <button class="mclose" onclick="closeOverlay('privacyOv')" style="position:absolute;top:1.2rem;right:1.2rem">✕</button>
+    <div class="pbody">
+      <div class="m-eyebrow">Документ</div>
+      <div class="m-title">Политика конфиденциальности</div>
+      <h3>1. Общие положения</h3>Настоящая политика определяет порядок обработки персональных данных пользователей сайта студии Prakriti. Мы уважаем вашу конфиденциальность и обязуемся защищать предоставленные данные.
+      <h3>2. Какие данные мы собираем</h3>При заполнении формы записи мы собираем: имя, фамилию и номер телефона. Эти данные используются исключительно для связи с вами по вопросу записи на занятие.
+      <h3>3. Как мы используем данные</h3>Персональные данные используются только для обратной связи. Мы не передаём данные третьим лицам и не используем их в рекламных целях без вашего согласия.
+      <h3>4. Хранение данных</h3>Данные хранятся на защищённых серверах и удаляются по вашему запросу. Срок хранения не превышает 1 года с момента последнего обращения.
+      <h3>5. Ваши права</h3>Вы вправе запросить удаление или исправление ваших данных, написав на <a href="mailto:hello@prakriti-yoga.ru" style="color:var(--olive)">hello@prakriti-yoga.ru</a>.
+    </div>
+  </div>
+</div>
+
+<script>
+// All JS at the bottom as a safety net too
+function scrollTo(id){
+  var el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openBooking(title, direction) {
+  document.getElementById('bFormWrap').style.display = '';
+  document.getElementById('bSuccess').style.display = 'none';
+  ['mfname','mlname','mphone','mcomment'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el){ el.value=''; el.style.borderColor=''; el.style.background=''; }
+  });
+  document.getElementById('bTitle').textContent = title || 'Пробное занятие';
+  var sel = document.getElementById('mdir');
+  sel.selectedIndex = 0;
+  if(direction){
+    for(var i=0;i<sel.options.length;i++){
+      if(sel.options[i].text===direction){sel.selectedIndex=i;break;}
+    }
+  }
+  showOverlay('bookingOv');
+}
+
+function openInfo(key){
+  var data={
+    yoga:{eyebrow:'Хатха-йога',title:'Хатха-йога',vis:'cv-yoga',
+      desc:'Хатха-йога — фундамент всех стилей йоги. Классические асаны, пранаяма и элементы медитации. Подходит новичкам и опытным практикам.',
+      items:['Длительность: 60 или 90 минут','Уровень: все уровни подготовки','Инструкторы: Анна Соколова, Елена Карпова','Расписание: Пн, Ср, Пт (утро), Сб 10:00','Мат, блоки и ремни предоставляются','Размер группы: до 12 человек']},
+    pilates:{eyebrow:'Пилатес',title:'Пилатес Reformer',vis:'cv-pilates',
+      desc:'Занятия на профессиональном реформере. Мягкое сопротивление тренажёра прорабатывает глубокие мышцы кора, улучшает осанку и координацию.',
+      items:['Длительность: 55 минут','Уровень: средний и продвинутый','Инструктор: Мария Белова (STOTT Pilates)','Расписание: Пн 19:00, Ср 18:30, Пт 19:30','Максимум 6 человек в группе','Специализация: реабилитация, осанка, Deep Core']},
+    meditation:{eyebrow:'Медитация',title:'Медитация',vis:'cv-meditation',
+      desc:'Випасана, йога-нидра и дыхательные техники. Снижение стресса, улучшение качества сна и концентрации внимания.',
+      items:['Длительность: 45 минут','Уровень: все уровни, опыт не нужен','Инструктор: Дмитрий Орлов','Расписание: Вт 10:00, Чт 20:00 (онлайн), Вс 09:30','Формат: очно и онлайн-трансляция','Подходит при тревожности, бессоннице, выгорании']}
+  };
+  var d=data[key]; if(!d) return;
+  document.getElementById('iEyebrow').textContent=d.eyebrow;
+  document.getElementById('iTitle').textContent=d.title;
+  document.getElementById('iDesc').textContent=d.desc;
+  document.getElementById('iVis').className='ivis '+d.vis;
+  document.getElementById('iList').innerHTML=d.items.map(function(i){return'<li>'+i+'</li>';}).join('');
+  document.getElementById('iDir').value=d.title;
+  showOverlay('infoOv');
+}
+
+function openPrivacy(){ showOverlay('privacyOv'); }
+
+function bookClass(row){
+  var cls=(row.querySelector('.cls-n')||{}).textContent||'Занятие';
+  var time=(row.querySelector('.time-c')||{}).textContent||'';
+  var day=(row.querySelector('.day-c')||{}).textContent||'';
+  openBooking('Запись: '+cls+' ('+day+', '+time+')', cls);
+}
+
+function bookFromInfo(){
+  var dir=document.getElementById('iDir').value;
+  closeOverlay('infoOv');
+  setTimeout(function(){ openBooking('Пробное занятие', dir); }, 200);
+}
+
+function showOverlay(id){
+  var el=document.getElementById(id);
+  if(el){ el.classList.add('open'); document.body.style.overflow='hidden'; }
+}
+function closeOverlay(id){
+  var el=document.getElementById(id);
+  if(el){ el.classList.remove('open'); document.body.style.overflow=''; }
+}
+
+function handleModalSubmit(){
+  var fname=document.getElementById('mfname').value.trim();
+  var phone=document.getElementById('mphone').value.trim();
+  var ok=true;
+  [['mfname',fname],['mphone',phone]].forEach(function(p){
+    if(!p[1]){
+      ok=false;
+      var el=document.getElementById(p[0]);
+      el.style.borderColor='rgba(163,45,45,.55)';
+      el.style.background='rgba(163,45,45,.04)';
+      setTimeout(function(){el.style.borderColor='';el.style.background='';},2500);
+    }
+  });
+  if(!ok) return;
+  document.getElementById('bFormWrap').style.display='none';
+  document.getElementById('bSuccess').style.display='block';
+}
+
+function handleFooterSubmit(){
+  var fname=document.getElementById('ffname').value.trim();
+  var phone=document.getElementById('ffphone').value.trim();
+  var ok=true;
+  [['ffname',fname],['ffphone',phone]].forEach(function(p){
+    if(!p[1]){
+      ok=false;
+      var el=document.getElementById(p[0]);
+      el.style.borderColor='rgba(163,45,45,.5)';
+      el.style.background='rgba(163,45,45,.05)';
+      setTimeout(function(){el.style.borderColor='';el.style.background='';},2500);
+    }
+  });
+  if(!ok) return;
+  document.getElementById('fFormWrap').style.display='none';
+  document.getElementById('fSuccess').style.display='block';
+}
+
+function closeMob(){
+  document.getElementById('burger').classList.remove('open');
+  document.getElementById('mobMenu').classList.remove('open');
+}
+
+function phoneMask(el){
+  el.addEventListener('input',function(){
+    var v=this.value.replace(/\D/g,'');
+    if(v[0]==='8') v='7'+v.slice(1);
+    if(v[0]==='7'){
+      var r='+7';
+      if(v.length>1) r+=' ('+v.slice(1,4);
+      if(v.length>=4) r+=') '+v.slice(4,7);
+      if(v.length>=7) r+='-'+v.slice(7,9);
+      if(v.length>=9) r+='-'+v.slice(9,11);
+      this.value=r;
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  // Nav scroll
+  var nav=document.getElementById('navbar');
+  window.addEventListener('scroll',function(){ nav.classList.toggle('sc',window.scrollY>20); });
+
+  // Burger
+  document.getElementById('burger').addEventListener('click',function(){
+    this.classList.toggle('open');
+    document.getElementById('mobMenu').classList.toggle('open');
+  });
+
+  // Fade in
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('v'); });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.fi').forEach(function(el){ obs.observe(el); });
+  setTimeout(function(){
+    document.querySelectorAll('#hero .fi').forEach(function(el){ el.classList.add('v'); });
+  },80);
+
+  // Overlay bg click to close
+  document.querySelectorAll('.overlay').forEach(function(ov){
+    ov.addEventListener('click',function(e){ if(e.target===this) closeOverlay(this.id); });
+  });
+
+  // Escape
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      document.querySelectorAll('.overlay.open').forEach(function(ov){ closeOverlay(ov.id); });
+    }
+  });
+
+  // Phone masks
+  var mp=document.getElementById('mphone');
+  var fp=document.getElementById('ffphone');
+  if(mp) phoneMask(mp);
+  if(fp) phoneMask(fp);
+});
+</script>
+</body>
+</html>
